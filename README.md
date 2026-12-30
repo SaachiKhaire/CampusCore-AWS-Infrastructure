@@ -185,4 +185,8 @@ Information Technology Graduate | AWS Cloud | Linux | Terraform | DevOps
 
 GitHub: https://github.com/SaachiKhaire
 
-![alt text](image.png)
+## Architecture
+
+![CampusCore AWS Architecture](image.png)
+
+The infrastructure follows this request flow
