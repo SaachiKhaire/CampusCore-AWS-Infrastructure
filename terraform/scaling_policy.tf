@@ -9,7 +9,7 @@ resource "aws_autoscaling_policy" "campuscore_cpu_scaling" {
       predefined_metric_type = "ASGAverageCPUUtilization"
     }
 
-    target_value     = 50.0
+    target_value     = var.cpu_target_value
     disable_scale_in = false
   }
 }

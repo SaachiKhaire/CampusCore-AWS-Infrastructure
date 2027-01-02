@@ -42,7 +42,7 @@ variable "min_size" {
 variable "desired_capacity" {
   description = "Desired ASG capacity"
   type        = number
-  default     = 2
+  default     = 1
 }
 
 variable "max_size" {
@@ -54,7 +54,7 @@ variable "max_size" {
 variable "cpu_target_value" {
   description = "Target average CPU utilization percentage"
   type        = number
-  default     = 60
+  default     = 50
 }
 
 variable "my_ip" {

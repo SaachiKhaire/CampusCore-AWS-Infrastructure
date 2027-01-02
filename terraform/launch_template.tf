@@ -1,7 +1,7 @@
 
 resource "aws_launch_template" "campuscore" {
   name_prefix   = "${var.project_name}-lt-"
-  image_id      = "ami-0960c2f9139091f16"
+  image_id      = data.aws_ami.amazon_linux.id
   instance_type = var.instance_type
 
   vpc_security_group_ids = [

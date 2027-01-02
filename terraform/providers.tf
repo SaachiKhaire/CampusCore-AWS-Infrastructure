@@ -11,7 +11,7 @@ terraform {
 }
 
 provider "aws" {
-  region = "ap-south-1"
+  region = var.aws_region
 
   default_tags {
     tags = {
@@ -21,4 +21,9 @@ provider "aws" {
       Task        = "EC2-Auto-Scaling"
     }
   }
+}
+variable "route_table_id" {
+  description = "Existing VPC route table ID"
+  type        = string
+  default     = "rtb-00fc0b06de468f1d9"
 }

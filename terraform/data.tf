@@ -1,11 +1,10 @@
-
 data "aws_ami" "amazon_linux" {
-  most_recent = true
   owners      = ["amazon"]
+  most_recent = false
 
   filter {
-    name   = "name"
-    values = ["al2023-ami-2023.*-x86_64"]
+    name   = "image-id"
+    values = ["ami-0960c2f9139091f16"]
   }
 
   filter {

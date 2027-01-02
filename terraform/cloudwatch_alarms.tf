@@ -39,8 +39,8 @@ resource "aws_cloudwatch_metric_alarm" "campuscore_unhealthy_targets" {
   threshold           = 0
 
   dimensions = {
-    LoadBalancer = "app/campuscore-alb/f11d13761c527db5"
-    TargetGroup  = "targetgroup/campuscore-tg/5d3741d970e47c65"
+    LoadBalancer = aws_lb.campuscore_alb.arn_suffix
+    TargetGroup  = aws_lb_target_group.campuscore_tg.arn_suffix
   }
 
   alarm_actions = [aws_sns_topic.campuscore_alerts.arn]

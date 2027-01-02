@@ -10,7 +10,7 @@ resource "aws_internet_gateway" "campuscore_igw" {
 
 # Restore internet access through the existing main route table
 resource "aws_route" "campuscore_default_route" {
-  route_table_id         = "rtb-00fc0b06de468f1d9"
+  route_table_id         = var.route_table_id
   destination_cidr_block = "0.0.0.0/0"
   gateway_id             = aws_internet_gateway.campuscore_igw.id
 }
