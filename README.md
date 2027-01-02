@@ -21,6 +21,23 @@ The infrastructure follows this request flow:
 5. CloudWatch monitors CPU utilization and unhealthy targets.
 6. SNS sends email notifications when configured alarms change state.
 
+
+## AWS Infrastructure Screenshots
+
+### 1. EC2 Auto Scaling Group
+![EC2 Auto Scaling Group](screenshots/01-autoscaling-group.png)
+
+### 2. Application Load Balancer
+![Application Load Balancer](screenshots/02-application-load-balancer.png)
+
+### 3. Target Group Health
+![Target Group Health](screenshots/03-target-group-health.png)
+
+### 4. CloudWatch Monitoring Alarms
+![CloudWatch Alarms](screenshots/04-cloudwatch-alarms.png)
+
+### 5. SNS Email Notifications
+![SNS Email Subscription](screenshots/05-sns-email-notification.png)
 ## AWS Services Used
 
 | Service | Purpose |
