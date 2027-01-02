@@ -202,6 +202,23 @@ This allows infrastructure alerts to reach the subscribed email address.
 
 Terraform manages the AWS infrastructure through declarative configuration files.
 
+### Remote State Management with Amazon S3
+CampusCore uses an Amazon S3 remote backend to store Terraform state.
+
+**Backend configuration:**
+- S3 bucket: `campuscore-terraform-state-494191147255`
+- State key: `campuscore/terraform.tfstate`
+- AWS region: `ap-south-1` (Mumbai)
+- Encryption: SSE-S3 (AES256)
+- Versioning: Enabled
+- State locking: Native S3 lockfile (`use_lockfile = true`)
+- Public access: Blocked
+
+The existing local Terraform state was migrated to S3 using `terraform init -migrate-state`.
+
+The remote state was verified by listing all 15 managed resources and running `terraform plan`, which reported no infrastructure changes.
+
+The S3 backend protects Terraform state storage and supports state recovery and concurrent-operation locking. It does not provide application disaster recovery or database backups.
 ### Main Terraform files
 
 | File | Purpose |
